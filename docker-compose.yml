@@ -13,7 +13,10 @@ services:
     working_dir: ${WORKSPACE_TARGET}
     stdin_open: true
     tty: true
-    shm_size: ${SHM_SIZE:-64mb}
+    shm_size: ${SHM_SIZE:-64MB}
+    cpus: ${CPU_LIMIT:-4}
+    mem_limit: ${MEM_LIMIT:-4GB}
+    memswap_limit: ${MEMSWAP_LIMIT:-6GB}
 
     environment:
       - TERM=xterm-256color
